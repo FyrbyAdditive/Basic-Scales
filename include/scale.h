@@ -41,8 +41,8 @@ public:
     void calibrateZero(uint8_t samples = 20);
     float calibrateKnown(float knownMassGrams, uint8_t samples = 20);
     void setCalibration(float factor, long offset);
-    float getCalibrationFactor() const;
-    long getCalibrationOffset() const;
+    float getCalibrationFactor();
+    long getCalibrationOffset();
 
 private:
     HX711 _hx711;

@@ -122,11 +122,11 @@ void ScaleManager::setCalibration(float factor, long offset) {
     _hx711.set_offset(offset);
 }
 
-float ScaleManager::getCalibrationFactor() const {
+float ScaleManager::getCalibrationFactor() {
     return _hx711.get_scale();
 }
 
-long ScaleManager::getCalibrationOffset() const {
+long ScaleManager::getCalibrationOffset() {
     return _hx711.get_offset();
 }
 
