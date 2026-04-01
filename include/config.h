@@ -4,8 +4,8 @@
 // --- Pin Assignments (adjust to match your Grove Shield wiring) ---
 constexpr uint8_t PIN_HX711_DOUT = D0;   // HX711 data out
 constexpr uint8_t PIN_HX711_SCK  = D1;   // HX711 serial clock
-constexpr uint8_t PIN_BTN_LEFT   = D3;   // Left button (Tare) - active LOW
-constexpr uint8_t PIN_BTN_RIGHT  = D2;   // Right button (Function) - active LOW
+constexpr uint8_t PIN_BTN_LEFT   = D2;   // Left button (Tare) - active LOW
+constexpr uint8_t PIN_BTN_RIGHT  = D3;   // Right button (Function) - active LOW
 
 // I2C for OLED: D4 (SDA) / D5 (SCL) - handled by Wire defaults
 
