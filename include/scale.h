@@ -43,6 +43,7 @@ public:
     void setCalibration(float factor, long offset);
     float getCalibrationFactor();
     long getCalibrationOffset();
+    long getRawADC();
 
 private:
     HX711 _hx711;

@@ -30,6 +30,11 @@ bool ScaleManager::update() {
 
     _lastRawGrams = _hx711.get_units(1);
 
+    // Guard against NaN from bad scale factor
+    if (isnan(_lastRawGrams) || isinf(_lastRawGrams)) {
+        return false;
+    }
+
     // Exponential smoothing
     _smoothedGrams = SMOOTHING_ALPHA * _lastRawGrams
                    + (1.0f - SMOOTHING_ALPHA) * _smoothedGrams;
@@ -112,7 +117,12 @@ void ScaleManager::calibrateZero(uint8_t samples) {
 
 float ScaleManager::calibrateKnown(float knownMassGrams, uint8_t samples) {
     float reading = _hx711.get_value(samples);
+    Serial.printf("HX711 raw value: %.2f, known mass: %.2f\n", reading, knownMassGrams);
     float factor = reading / knownMassGrams;
+    if (factor == 0.0f || isnan(factor) || isinf(factor)) {
+        Serial.println("ERROR: invalid calibration factor, using fallback");
+        factor = 1.0f;
+    }
     _hx711.set_scale(factor);
     return factor;
 }
@@ -128,6 +138,10 @@ float ScaleManager::getCalibrationFactor() {
 
 long ScaleManager::getCalibrationOffset() {
     return _hx711.get_offset();
+}
+
+long ScaleManager::getRawADC() {
+    return _hx711.read();
 }
 
 float ScaleManager::convert(float grams, WeightUnit unit) {

@@ -148,10 +148,13 @@ void loop() {
         // Serial debug output (throttled)
         static unsigned long lastPrint = 0;
         if (now - lastPrint > 500) {
-            Serial.printf("%.1f g (%.3f %s) %s%s\n",
+            Serial.printf("%.1f g (%.3f %s) raw_adc=%ld factor=%.2f offset=%ld %s%s\n",
                 grams,
                 scale.getConverted(),
                 scale.getUnitLabel(),
+                scale.getRawADC(),
+                scale.getCalibrationFactor(),
+                scale.getCalibrationOffset(),
                 scale.isTared() ? "[TARE] " : "",
                 overweight ? "[OVER]" : "");
             lastPrint = now;
