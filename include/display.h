@@ -23,7 +23,7 @@ public:
                       bool stable, bool overweight);
 
 private:
-    U8G2_SSD1306_128X64_NONAME_F_HW_I2C _u8g2{U8G2_R0, U8X8_PIN_NONE};
+    U8G2_SSD1306_128X64_NONAME_F_HW_I2C _u8g2{U8G2_R2, U8X8_PIN_NONE};
 
     void drawButtonLabels(const char* left, const char* right);
     void drawStatusBar(const char* leftText, const char* rightText);
