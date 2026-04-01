@@ -10,7 +10,7 @@ A digital scale using the Seeed XIAO ESP32-C6 with a 5 kg load cell, 0.96" OLED 
 | [Grove Shield for XIAO](https://wiki.seeedstudio.com/Grove-Shield-for-Seeeduino-XIAO-embedded-battery-management-chip/) | Breakout + battery management |
 | [Grove OLED Display 0.96"](https://wiki.seeedstudio.com/Grove-OLED_Display_0.96inch/) | 128x64 SSD1306 I2C display |
 | [Grove Dual Button](https://wiki.seeedstudio.com/Grove-Dual-Button/) | Two-button input |
-| HX711 ADC + 5 kg load cell | Weight sensing ([similar module](https://wiki.seeedstudio.com/grove_adc_for_load_cell_hx711/)) |
+| HX711 ADC + 5 kg load cell | Weight sensing ([find one that looks like this](https://www.electrokit.com/lastcell-5kg-med-hx711-lastcellsforstarkare)) |
 | 3.7 V lithium battery (optional) | Portable power via Grove Shield |
 
 ### Wiring
