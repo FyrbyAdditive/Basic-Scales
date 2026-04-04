@@ -4,16 +4,35 @@ A digital scale using the Seeed XIAO ESP32-C6 with a 5 kg load cell, 0.96" OLED 
 
 For the 3D-printable enclosure, see the [model on Printables](https://www.printables.com/model/1659465-basic-scales).
 
-## Hardware
+## Bill of Materials
 
-| Component | Role |
+### Electronics
+
+| Qty | Component |
 |---|---|
-| [Seeed XIAO ESP32-C6](https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/) | Microcontroller |
-| [Grove Shield for XIAO](https://wiki.seeedstudio.com/Grove-Shield-for-Seeeduino-XIAO-embedded-battery-management-chip/) | Breakout + battery management |
-| [Grove OLED Display 0.96"](https://wiki.seeedstudio.com/Grove-OLED_Display_0.96inch/) | 128x64 SSD1306 I2C display |
-| [Grove Dual Button](https://wiki.seeedstudio.com/Grove-Dual-Button/) | Two-button input |
-| HX711 ADC + 5 kg load cell | Weight sensing ([find one that looks like this](https://www.electrokit.com/lastcell-5kg-med-hx711-lastcellsforstarkare)) |
-| 3.7 V lithium battery (optional) | Portable power via Grove Shield |
+| 1 | [Seeed XIAO ESP32-C6](https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/) |
+| 1 | [Grove Shield for XIAO](https://wiki.seeedstudio.com/Grove-Shield-for-Seeeduino-XIAO-embedded-battery-management-chip/) |
+| 1 | [Grove OLED Display 0.96"](https://wiki.seeedstudio.com/Grove-OLED_Display_0.96inch/) |
+| 1 | [Grove Dual Button](https://wiki.seeedstudio.com/Grove-Dual-Button/) |
+| 1 | Grove 4-pin female jumper cable |
+| 1 | 5 kg load cell kit with HX711 ADC (e.g. [Joy-IT](https://www.electrokit.com/lastcell-5kg-med-hx711-lastcellsforstarkare), widely resold) |
+| 1 | 3.7 V lithium battery (optional, for portable use via Grove Shield) |
+
+### Hardware
+
+| Qty | Item |
+|---|---|
+| 15 | M2 threaded inserts |
+| 2 | M5 threaded inserts |
+| 11 | M2x6 screws |
+| 4 | M2x12 screws |
+| 2 | M4x16 screws |
+| 2 | M5x16 screws |
+| 4 | Small cable ties |
+
+### Tools
+
+- Soldering iron (for threaded inserts and load cell wiring)
 
 ### Wiring
 
