@@ -2,6 +2,8 @@
 
 A digital scale using the Seeed XIAO ESP32-C6 with a 5 kg load cell, 0.96" OLED display, and dual button interface.
 
+For the 3D-printable enclosure, see the [model on Printables](https://www.printables.com/model/1659465-basic-scales).
+
 ## Hardware
 
 | Component | Role |
@@ -25,30 +27,28 @@ Connect the Grove modules to the Grove Shield:
 
 Pin assignments are defined in `include/config.h` and can be changed to match your wiring.
 
-## Building and Flashing
+## Flashing
 
-### Prerequisites
+### Option 1: Pre-compiled firmware
 
-- [PlatformIO CLI](https://docs.platformio.org/en/latest/core/installation.html) or the PlatformIO IDE extension for VS Code
+Download `firmware_merged.bin` from the [Releases](../../releases) page. This is a single file containing the bootloader, partition table, and application.
 
-### Build
+**Using a web browser (easiest):** Open [ESP Web Flasher](https://esp.huhn.me/), connect the XIAO via USB, select the downloaded file, set flash address to `0x0`, and click flash.
 
-```
-pio run
-```
-
-### Flash
-
-Connect the XIAO ESP32-C6 via USB, then:
+**Using esptool:** Install with `pip install esptool`, then:
 
 ```
-pio run -t upload
+esptool.py --chip esp32c6 --baud 115200 write_flash 0x0 firmware_merged.bin
 ```
 
-### Serial Monitor
+### Option 2: Build from source
+
+Requires [PlatformIO CLI](https://docs.platformio.org/en/latest/core/installation.html) or the PlatformIO IDE extension for VS Code.
 
 ```
-pio device monitor
+pio run                  # build
+pio run -t upload        # build and flash
+pio device monitor       # serial debug output
 ```
 
 ## Usage
